@@ -1,0 +1,413 @@
+/* --- 1. Global & Starry Sky Background --- */
+body.starry {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  overflow-x: hidden;
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Modern theme background - dùng cùng styling nhưng khác background */
+body:not(.starry) {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #4e1687 100%);
+  overflow-x: hidden;
+  color: white;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.stars {
+  background: white;
+  position: fixed;
+  animation: drift 120s linear infinite alternate;
+  opacity: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Small stars - Layer 1 */
+.stars-small {
+  width: 1px;
+  height: 1px;
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Medium stars - Layer 2 */
+.stars-medium {
+  width: 2px;
+  height: 2px;
+  box-shadow: 0 0 3px rgba(255, 255, 255, 0.9);
+}
+
+/* Large stars - Layer 3 */
+.stars-large {
+  width: 3px;
+  height: 3px;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 1), 0 0 10px rgba(200, 200, 255, 0.5);
+  animation: drift 120s linear infinite alternate, twinkle 3s ease-in-out infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(0px) translateX(0px) scale(0.8);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-2000px) translateX(-100px) scale(1.3);
+    opacity: 0.3;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.7;
+  }
+}
+
+/* --- 2. App Layout --- */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 1.5rem;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 80rem;
+  min-height: 700px;
+}
+
+.game-title {
+  font-size: 3rem;
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 2rem 0;
+  padding: 0;
+  line-height: 1.2;
+  color: white;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
+
+.game-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .game-layout {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+}
+
+/* Game Board Wrapper */
+.game-board-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.status-display {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  min-height: 40px;
+  color: #a0c4ff;
+  text-shadow: 0 0 8px #00aeef;
+}
+
+.board-container {
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 0.75rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.restart-button {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.6), rgba(147, 51, 234, 0.6));
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  color: white;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(167, 139, 250, 0.3);
+}
+
+.restart-button:hover {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.8), rgba(147, 51, 234, 0.8));
+  box-shadow: 0 6px 20px rgba(167, 139, 250, 0.5);
+  transform: translateY(-2px);
+}
+
+.restart-button:active {
+  transform: scale(0.95);
+}
+
+/* Game Info Panel */
+.game-info-panel {
+  width: 100%;
+  max-width: 24rem;
+  flex: 1;
+}
+
+.info-container {
+  background-color: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* --- 3. Game Board --- */
+.board-row {
+  display: flex;
+}
+
+.square {
+  width: 80px;
+  height: 80px;
+  margin: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.square:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.square.winning {
+  background-color: rgba(255, 215, 0, 0.2);
+  border-color: #ffd700;
+  box-shadow: 0 0 15px #ffd700;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px #ffd700;
+  }
+  50% {
+    box-shadow: 0 0 25px #ffd700;
+  }
+}
+
+/* Player specific colors */
+.player-x {
+  color: #00e5ff;
+  text-shadow: 0 0 10px #00e5ff, 0 0 20px #00e5ff;
+}
+
+.player-o {
+  color: #ff79c6;
+  text-shadow: 0 0 10px #ff79c6, 0 0 20px #ff79c6;
+}
+
+/* --- 4. Info & Moves Panel --- */
+.sort-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.history-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #e0e7ff;
+  margin: 0;
+  text-shadow: 0 0 5px rgba(160, 196, 255, 0.5);
+}
+
+.theme-switch-button {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.4), rgba(147, 51, 234, 0.4));
+  border: 1px solid rgba(167, 139, 250, 0.6);
+  color: white;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 600;
+  font-size: 1rem;
+  box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.theme-switch-button:hover {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.6), rgba(147, 51, 234, 0.6));
+  box-shadow: 0 0 25px rgba(167, 139, 250, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Modern theme switch button - brighter colors */
+.modern-switch {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.7), rgba(147, 51, 234, 0.7)) !important;
+  border-color: rgba(167, 139, 250, 0.9) !important;
+}
+
+.modern-switch:hover {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(147, 51, 234, 0.9)) !important;
+}
+
+.sort-button {
+  padding: 0.5rem 1rem;
+  background-color: rgba(138, 43, 226, 0.3);
+  border: 1px solid rgba(138, 43, 226, 0.5);
+  color: white;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.sort-button:hover {
+  background-color: rgba(138, 43, 226, 0.5);
+  box-shadow: 0 0 15px rgba(138, 43, 226, 0.5);
+}
+
+.move-list {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  max-height: 37.5rem;
+  min-height: 23rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.move-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.move-list::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.move-list::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+}
+
+.move-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.move-item {
+  list-style: none;
+  margin: 0.5rem 0;
+}
+
+.move-button {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(156, 163, 175, 0.3);
+  color: #d1d5db;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  text-align: left;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.move-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffd6ff;
+  border-color: rgba(156, 163, 175, 0.5);
+}
+
+.move-button-start {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(156, 163, 175, 0.3);
+  color: #d1d5db;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  text-align: left;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.move-button-start:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(156, 163, 175, 0.5);
+}
+
+.current-move-start,
+.current-move-active {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(79, 70, 229, 0.7);
+  background: linear-gradient(to right, rgba(79, 70, 229, 0.5), rgba(59, 130, 246, 0.5));
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.star-icon {
+  font-size: 1.25rem;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.5));
+  animation: spin 2s linear infinite;
+  display: inline-block;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
