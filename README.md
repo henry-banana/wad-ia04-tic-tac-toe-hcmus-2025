@@ -5,7 +5,7 @@
 ## 🚀 Demo Trực Tiếp
 
 Trải nghiệm ứng dụng trực tiếp tại:
-[**Calculator Sum**](https://wad-ia03-sum-calculator-23120262.vercel.app/)
+[**Tic Tac Toe**](https://23120262-wad-ia04-tic-tac-toe-2025.vercel.app/)
 
 ---
 

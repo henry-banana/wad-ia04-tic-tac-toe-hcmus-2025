@@ -1,4 +1,3 @@
-// src/StarryApp.jsx
 import { useEffect } from 'react';
 import StarryGame from './components/StarryGame';
 

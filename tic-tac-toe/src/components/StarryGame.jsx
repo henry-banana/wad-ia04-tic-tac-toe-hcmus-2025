@@ -1,4 +1,3 @@
-// src/components/StarryGame.jsx
 import { useState, useEffect } from 'react';
 import { calculateWinner } from '../utils/calculateWinner';
 import '../styles/starry.css';
